@@ -47,6 +47,13 @@ curl -X POST https://findemailapi.com/v1/email/find \
 
 ## 4. Free Public Tools (0 Credits, No API Key)
 
+| Tool | What you can do |
+| --- | --- |
+| [Email extractor](https://findemailapi.com/email-extractor/) | Extract and deduplicate addresses from text. |
+| [Email checker](https://findemailapi.com/email-checker/) | Inspect syntax and mail records before deep verification. |
+| [Work email finder](https://findemailapi.com/find-email-address/) | Generate possible addresses from a name and company domain. |
+| [Disposable email domains](https://findemailapi.com/disposable-email-domains/) | Check temporary domains or download a list. |
+
 ```bash
 # Check MX, SPF, DMARC & common company email formats
 curl "https://findemailapi.com/v1/domain/health?domain=example.org"
