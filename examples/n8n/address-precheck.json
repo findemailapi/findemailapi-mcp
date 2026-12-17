@@ -1,0 +1,126 @@
+{
+  "name": "Screen contact rows before verification",
+  "nodes": [
+    {
+      "id": "6c538cf5-ac17-4e64-a564-22af0bb51be1",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        240
+      ]
+    },
+    {
+      "id": "1372142f-9ceb-4240-9579-a0d1ab6f207b",
+      "name": "Sample rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [\n  {\n    \"email\": \"alex@example.org\"\n  }\n].map(json => ({ json }))"
+      },
+      "position": [
+        240,
+        240
+      ]
+    },
+    {
+      "id": "bc229511-e1f9-4b29-9510-92bde6c43c54",
+      "name": "Check with FindEmailAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "https://findemailapi.com/v1/tools/email-check",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "email",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "name": "ch",
+              "value": "n8n"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "position": [
+        500,
+        240
+      ]
+    },
+    {
+      "id": "a453ce0b-86e7-4d1f-b35d-78e6a7f9393f",
+      "name": "Prepare review rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = $json.data;\nif ($json.code !== \"ok\" || !d) throw new Error(\"Review API response\");\nreturn {json:{email:d.email, next:d.syntax_valid && d.has_mx && d.is_disposable === false ? \"verify_mailbox\" : \"review\"}};"
+      },
+      "position": [
+        780,
+        240
+      ]
+    },
+    {
+      "id": "912086a8-9816-473e-83a6-07c7b2d4ef4d",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Screen contact rows before verification\nSelect **Execute workflow** and inspect **Prepare review rows**. Replace **Sample rows** with authorized input using the same fields. No API key required. This checks syntax and domain signals only. Email addresses appear in query strings.\n\n[API guide](https://findemailapi.com/docs/?ch=n8n)",
+        "width": 960,
+        "height": 190
+      },
+      "position": [
+        -30,
+        -40
+      ]
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Sample rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample rows": {
+      "main": [
+        [
+          {
+            "node": "Check with FindEmailAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check with FindEmailAPI": {
+      "main": [
+        [
+          {
+            "node": "Prepare review rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

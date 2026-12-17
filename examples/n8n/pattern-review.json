@@ -1,0 +1,134 @@
+{
+  "name": "Collect possible email formats for manual review",
+  "nodes": [
+    {
+      "id": "4e2610aa-4467-4544-9bee-e76b79921eda",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        240
+      ]
+    },
+    {
+      "id": "da355cf0-5423-49a3-968a-b1c8f3ab4c9e",
+      "name": "Sample rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [\n  {\n    \"domain\": \"example.org\",\n    \"first_name\": \"Alex\",\n    \"last_name\": \"Lee\"\n  }\n].map(json => ({ json }))"
+      },
+      "position": [
+        240,
+        240
+      ]
+    },
+    {
+      "id": "4dc7e681-0261-4490-a144-340f8167fd5a",
+      "name": "Check with FindEmailAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "https://findemailapi.com/v1/tools/patterns",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "domain",
+              "value": "={{ $json.domain }}"
+            },
+            {
+              "name": "first_name",
+              "value": "={{ $json.first_name }}"
+            },
+            {
+              "name": "last_name",
+              "value": "={{ $json.last_name }}"
+            },
+            {
+              "name": "ch",
+              "value": "n8n"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "position": [
+        500,
+        240
+      ]
+    },
+    {
+      "id": "2ef342f3-8fce-4cd4-8ffd-c6ed3508b31d",
+      "name": "Prepare review rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = $json.data;\nif ($json.code !== \"ok\" || !d) throw new Error(\"Review API response\");\nreturn {json:{domain:d.domain,candidates:d.patterns,verified:false}};"
+      },
+      "position": [
+        780,
+        240
+      ]
+    },
+    {
+      "id": "b151ffc9-f234-4456-a59d-7f9f2a11d150",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Collect possible email formats for manual review\nSelect **Execute workflow** and inspect **Prepare review rows**. Replace **Sample rows** with authorized input using the same fields. No API key required. Treat the output as unverified candidates. Do not route directly to a sender.\n\n[API guide](https://findemailapi.com/docs/?ch=n8n)",
+        "width": 960,
+        "height": 190
+      },
+      "position": [
+        -30,
+        -40
+      ]
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Sample rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample rows": {
+      "main": [
+        [
+          {
+            "node": "Check with FindEmailAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check with FindEmailAPI": {
+      "main": [
+        [
+          {
+            "node": "Prepare review rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

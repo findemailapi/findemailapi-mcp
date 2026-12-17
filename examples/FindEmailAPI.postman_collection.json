@@ -1,0 +1,135 @@
+{
+  "info": {
+    "name": "FindEmailAPI | Email and domain checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Run all six requests without a key. Start with a domain, then inspect address patterns. Use synthetic data or authorized inputs only. No email is sent. See https://findemailapi.com/docs/ for authenticated verification."
+  },
+  "item": [
+    {
+      "name": "Check domain mail records",
+      "request": {
+        "method": "GET",
+        "url": "https://findemailapi.com/v1/domain/health?domain=findemailapi.com&ch=postman",
+        "header": [],
+        "description": "Try the sample, then change the query parameters. Avoid sending sensitive data in URLs."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeds\", () => pm.response.to.have.status(200))",
+              "pm.test(\"Free result\", () => { const r = pm.response.json(); pm.expect(r.code).to.equal(\"ok\"); pm.expect(r.data).to.be.an(\"object\"); pm.expect(r.meta.billing.charged).to.equal(false) })"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check syntax, MX and disposable status",
+      "request": {
+        "method": "GET",
+        "url": "https://findemailapi.com/v1/tools/email-check?email=alex%40example.org&ch=postman",
+        "header": [],
+        "description": "Try the sample, then change the query parameters. Avoid sending sensitive data in URLs."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeds\", () => pm.response.to.have.status(200))",
+              "pm.test(\"Free result\", () => { const r = pm.response.json(); pm.expect(r.code).to.equal(\"ok\"); pm.expect(r.data).to.be.an(\"object\"); pm.expect(r.meta.billing.charged).to.equal(false) })"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rank possible work email addresses",
+      "request": {
+        "method": "GET",
+        "url": "https://findemailapi.com/v1/tools/email-lookup?first_name=Alex&last_name=Lee&domain=example.org&ch=postman",
+        "header": [],
+        "description": "Try the sample, then change the query parameters. Avoid sending sensitive data in URLs."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeds\", () => pm.response.to.have.status(200))",
+              "pm.test(\"Free result\", () => { const r = pm.response.json(); pm.expect(r.code).to.equal(\"ok\"); pm.expect(r.data).to.be.an(\"object\"); pm.expect(r.meta.billing.charged).to.equal(false) })"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Check a disposable domain. Supply email or domain.",
+      "request": {
+        "method": "GET",
+        "url": "https://findemailapi.com/v1/tools/disposable?domain=example.org&ch=postman",
+        "header": [],
+        "description": "Try the sample, then change the query parameters. Avoid sending sensitive data in URLs."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeds\", () => pm.response.to.have.status(200))",
+              "pm.test(\"Free result\", () => { const r = pm.response.json(); pm.expect(r.code).to.equal(\"ok\"); pm.expect(r.data).to.be.an(\"object\"); pm.expect(r.meta.billing.charged).to.equal(false) })"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "List disposable domains",
+      "request": {
+        "method": "GET",
+        "url": "https://findemailapi.com/v1/tools/disposable/domains?q=example.org&ch=postman",
+        "header": [],
+        "description": "Try the sample, then change the query parameters. Avoid sending sensitive data in URLs."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeds\", () => pm.response.to.have.status(200))",
+              "pm.test(\"Free result\", () => { const r = pm.response.json(); pm.expect(r.code).to.equal(\"ok\"); pm.expect(r.data).to.be.an(\"object\"); pm.expect(r.meta.billing.charged).to.equal(false) })"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Generate patterns with a sample or both names",
+      "request": {
+        "method": "GET",
+        "url": "https://findemailapi.com/v1/tools/patterns?domain=example.org&first_name=Alex&last_name=Lee&ch=postman",
+        "header": [],
+        "description": "Try the sample, then change the query parameters. Avoid sending sensitive data in URLs."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Request succeeds\", () => pm.response.to.have.status(200))",
+              "pm.test(\"Free result\", () => { const r = pm.response.json(); pm.expect(r.code).to.equal(\"ok\"); pm.expect(r.data).to.be.an(\"object\"); pm.expect(r.meta.billing.charged).to.equal(false) })"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

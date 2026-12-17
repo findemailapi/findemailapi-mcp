@@ -1,0 +1,134 @@
+{
+  "name": "Route work email research by company domain signals",
+  "nodes": [
+    {
+      "id": "828c788d-c835-4493-bfc4-80f6375c081c",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        240
+      ]
+    },
+    {
+      "id": "7bc6c45f-031e-44b0-af3c-eff2afc7a16c",
+      "name": "Sample rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [\n  {\n    \"first_name\": \"Alex\",\n    \"last_name\": \"Lee\",\n    \"domain\": \"example.org\"\n  }\n].map(json => ({ json }))"
+      },
+      "position": [
+        240,
+        240
+      ]
+    },
+    {
+      "id": "176486ec-0ae5-4c8f-baa9-7d8cfb057191",
+      "name": "Check with FindEmailAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "https://findemailapi.com/v1/tools/email-lookup",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "first_name",
+              "value": "={{ $json.first_name }}"
+            },
+            {
+              "name": "last_name",
+              "value": "={{ $json.last_name }}"
+            },
+            {
+              "name": "domain",
+              "value": "={{ $json.domain }}"
+            },
+            {
+              "name": "ch",
+              "value": "n8n"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "position": [
+        500,
+        240
+      ]
+    },
+    {
+      "id": "24bdafb5-6f4d-4023-a2d9-83a7d0016844",
+      "name": "Prepare review rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = $json.data;\nif ($json.code !== \"ok\" || !d) throw new Error(\"Review API response\");\nconst candidate = d.has_mx === true && d.is_disposable === false && d.is_free_provider === false;\nreturn {json:{domain:d.domain, next:candidate ? \"review_candidates\" : \"check_company_domain\", research:candidate ? d : null}};"
+      },
+      "position": [
+        780,
+        240
+      ]
+    },
+    {
+      "id": "3ade4128-4641-418a-98a7-76b58136d882",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Route work email research by company domain signals\nSelect **Execute workflow** and inspect **Prepare review rows**. Replace **Sample rows** with authorized input using the same fields. No API key required. Review the company domain before spending credits on deeper checks. Candidate addresses are unverified.\n\n[API guide](https://findemailapi.com/docs/?ch=n8n)",
+        "width": 960,
+        "height": 190
+      },
+      "position": [
+        -30,
+        -40
+      ]
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Sample rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample rows": {
+      "main": [
+        [
+          {
+            "node": "Check with FindEmailAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check with FindEmailAPI": {
+      "main": [
+        [
+          {
+            "node": "Prepare review rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

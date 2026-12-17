@@ -1,0 +1,328 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "FindEmailAPI",
+    "version": "1.0.0",
+    "description": "Check disposable domains, inspect mail records and generate address candidates. No mailbox probes. Results are signals, not proof of delivery.",
+    "contact": {
+      "name": "FindEmailAPI",
+      "email": "support@findemailapi.com",
+      "url": "https://findemailapi.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://findemailapi.com"
+    }
+  ],
+  "paths": {
+    "/v1/domain/health": {
+      "get": {
+        "summary": "Check domain mail records",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "findemailapi.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful check",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Check the input format"
+          },
+          "429": {
+            "description": "Rate limited. Wait before retrying."
+          }
+        },
+        "operationId": "v1_domain_health"
+      }
+    },
+    "/v1/tools/email-check": {
+      "get": {
+        "summary": "Check syntax, MX and disposable status",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "alex@example.org"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful check",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Check the input format"
+          },
+          "429": {
+            "description": "Rate limited. Wait before retrying."
+          }
+        },
+        "operationId": "v1_tools_email_check"
+      }
+    },
+    "/v1/tools/email-lookup": {
+      "get": {
+        "summary": "Rank possible work email addresses",
+        "parameters": [
+          {
+            "name": "first_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Alex"
+          },
+          {
+            "name": "last_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Lee"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "example.org"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful check",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Check the input format"
+          },
+          "429": {
+            "description": "Rate limited. Wait before retrying."
+          }
+        },
+        "operationId": "v1_tools_email_lookup"
+      }
+    },
+    "/v1/tools/disposable": {
+      "get": {
+        "summary": "Check a disposable domain. Supply email or domain.",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "example.org"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful check",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Check the input format"
+          },
+          "429": {
+            "description": "Rate limited. Wait before retrying."
+          }
+        },
+        "operationId": "v1_tools_disposable"
+      }
+    },
+    "/v1/tools/disposable/domains": {
+      "get": {
+        "summary": "List disposable domains",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "example.org"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful check",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Check the input format"
+          },
+          "429": {
+            "description": "Rate limited. Wait before retrying."
+          }
+        },
+        "operationId": "v1_tools_disposable_domains"
+      }
+    },
+    "/v1/tools/patterns": {
+      "get": {
+        "summary": "Generate patterns with a sample or both names",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "example.org"
+          },
+          {
+            "name": "first_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Alex"
+          },
+          {
+            "name": "last_name",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "Lee"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful check",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "data": {
+                      "type": "object",
+                      "additionalProperties": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Check the input format"
+          },
+          "429": {
+            "description": "Rate limited. Wait before retrying."
+          }
+        },
+        "operationId": "v1_tools_patterns"
+      }
+    }
+  }
+}

@@ -83,3 +83,7 @@ print(client.domain_health("findemailapi.com")["data"]["domain"])
 For authenticated calls, set `FINDEMAILAPI_API_KEY` in your environment. See the [agent skill](skills/findemailapi/SKILL.md) for the four available tools.
 
 Contact [support@findemailapi.com](mailto:support@findemailapi.com) for help.
+
+## Workflow examples
+
+[Try six n8n workflows, a Postman collection and a Clay table recipe](examples/README.md) with the free endpoints. No API key required.

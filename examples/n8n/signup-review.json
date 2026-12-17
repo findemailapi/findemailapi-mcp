@@ -1,0 +1,126 @@
+{
+  "name": "Flag disposable domains for signup review",
+  "nodes": [
+    {
+      "id": "e4799fd3-5f81-45ae-b98d-bbe66d47ccfe",
+      "name": "Run sample",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        240
+      ]
+    },
+    {
+      "id": "a8ce7723-a62a-43c1-a322-362cb9ca3744",
+      "name": "Sample rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [\n  {\n    \"domain\": \"example.org\"\n  },\n  {\n    \"domain\": \"findemailapi.com\"\n  }\n].map(json => ({ json }))"
+      },
+      "position": [
+        240,
+        240
+      ]
+    },
+    {
+      "id": "b978290e-40f1-41f2-b648-7879b517cfb9",
+      "name": "Check with FindEmailAPI",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "https://findemailapi.com/v1/tools/disposable",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "domain",
+              "value": "={{ $json.domain }}"
+            },
+            {
+              "name": "ch",
+              "value": "n8n"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "position": [
+        500,
+        240
+      ]
+    },
+    {
+      "id": "539713d5-7cfa-4889-8069-b39c6824c889",
+      "name": "Prepare review rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = $json.data;\nif ($json.code !== \"ok\" || !d) throw new Error(\"Review API response\");\nreturn {json:{domain:d.domain, action:d.is_disposable === false ? \"continue_checks\" : \"manual_review\"}};"
+      },
+      "position": [
+        780,
+        240
+      ]
+    },
+    {
+      "id": "b9931ee6-f5d3-4257-b4e8-280b2882b513",
+      "name": "Start here",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Flag disposable domains for signup review\nSelect **Execute workflow** and inspect **Prepare review rows**. Replace **Sample rows** with authorized input using the same fields. No API key required. Send the domain only. Route flagged signups to a human before taking action.\n\n[API guide](https://findemailapi.com/docs/?ch=n8n)",
+        "width": 960,
+        "height": 190
+      },
+      "position": [
+        -30,
+        -40
+      ]
+    }
+  ],
+  "connections": {
+    "Run sample": {
+      "main": [
+        [
+          {
+            "node": "Sample rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample rows": {
+      "main": [
+        [
+          {
+            "node": "Check with FindEmailAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check with FindEmailAPI": {
+      "main": [
+        [
+          {
+            "node": "Prepare review rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
