@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.findemailapi/findemailapi-mcp",
+  "title": "FindEmailAPI",
+  "description": "Find and verify B2B work email addresses and check domain MX, SPF and DMARC records.",
+  "version": "1.0.0",
+  "websiteUrl": "https://findemailapi.com",
+  "repository": {
+    "url": "https://github.com/findemailapi/findemailapi-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://findemailapi.com/mcp?ch=directory",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "description": "FindEmailAPI key for email lookup, verification and balance. Domain health checks are free without a key.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+name: Publish FindEmailAPI to MCP Registry
+on:
+  push:
+    branches: [main]
+    paths: [server.json]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'findemailapi/findemailapi-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify publisher and validate the registry entry
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --retry 2 -o publisher.tar.gz \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.37/mcp-publisher_linux_amd64.tar.gz
+          echo 'b02fb3df0a3ae35a1ebcf66cf64f367890360ac7a143c8a2a597f541586be4e4  publisher.tar.gz' | sha256sum --check -
+          tar xzf publisher.tar.gz mcp-publisher
+          ./mcp-publisher validate
+      - name: Publish with the repository identity
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
