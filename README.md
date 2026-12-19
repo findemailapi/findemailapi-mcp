@@ -1,5 +1,7 @@
 # FindEmailAPI — Waterfall B2B Email Finder, Bulk Verifier & Remote MCP
 
+[![MCP Badge](https://lobehub.com/badge/mcp/findemailapi-findemailapi-mcp)](https://lobehub.com/mcp/findemailapi-findemailapi-mcp)
+
 [Website](https://findemailapi.com) · [Remote MCP](https://findemailapi.com/email-verification-mcp/) · [Bulk verifier](https://findemailapi.com/bulk-email-verifier/)
 
 **FindEmailAPI** is a Waterfall B2B Work Email Finder, Bulk Email Verifier, and zero-install Hosted Remote MCP Server.
