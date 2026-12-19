@@ -12,6 +12,8 @@
 
 ## 1. Connect Hosted Remote MCP (Zero Local Install)
 
+[Run a no-key connection test](examples/remote-mcp.md) to list tools, check a domain and review verification results using counts alone.
+
 Get a key from the [dashboard](https://findemailapi.com/dashboard/). Replace the placeholder in your local client settings and keep the key out of source control. For the free domain health check, omit the headers block.
 
 ```json
