@@ -12,7 +12,7 @@ Use this skill when the user wants to:
 
 ## Setup (Remote MCP — Zero Install)
 
-Add the hosted Streamable HTTP MCP endpoint to your MCP client configuration:
+Use the hosted Streamable HTTP endpoint below. Omit headers for the public DNS check or an OAuth connection. For static credentials, use a client secret setting with environment substitution. Never ask for a key in chat.
 ```json
 {
   "mcpServers": {
@@ -38,5 +38,5 @@ Sign in at https://findemailapi.com/dashboard/ to copy the key.
 ## Recommended Agent Workflow
 1. Always call `check_domain_email_health` first if unsure whether the company domain is active.
 2. Call `find_work_email` with clean `first_name`, `last_name`, and bare `domain` (e.g. `example.org`).
-3. Respect `meta.billing` and report `credits_remaining` when processing batch lists.
+3. Check `result.isError` first. Parse the JSON in `result.content[0].text` and read `billing.credits_used` for paid MCP calls. REST responses use `meta.billing`. Keep catch-all and unknown results out of the valid count.
 4. Only use for legitimate B2B business outreach; never target personal consumer emails.

@@ -26,7 +26,13 @@ mcp '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"check_domai
 
 Read `result.content[0].text`. MX records tell you where a domain receives mail. SPF and DMARC describe sender authentication. None of these records can tell you whether an individual mailbox exists.
 
-If `result.isError` is true, read the message before retrying. A successful HTTP response alone does not mean a tool succeeded. To check a specific mailbox, configure your key in the client’s secret settings and use `verify_email`. A definitive check costs 0.2 credits. An unknown result costs zero.
+## Connect an account for protected tools
+
+Start with `get_account_balance` to test the connection without spending credits. A request without authorization to the directory endpoint returns HTTP 401 with a `WWW-Authenticate` challenge. In a supported OAuth client, follow the sign-in and consent prompts. The domain check stays available without signing in.
+
+A successful balance response shows your plan, monthly usage and remaining credits. To disconnect, visit [Connected apps](https://findemailapi.com/oauth/manage). Disconnecting revokes all connected apps and leaves your API key intact.
+
+If `result.isError` is true, read the message before retrying. A successful HTTP response alone does not mean a tool succeeded. To check a specific mailbox, use the connected account or configure a key in the client’s secret settings, then call `verify_email`. A definitive check costs 0.2 credits. An unknown result costs zero.
 
 ## Review a batch without sharing the email list
 

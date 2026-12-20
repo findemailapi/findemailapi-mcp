@@ -14,7 +14,9 @@
 
 [Run a no-key connection test](examples/remote-mcp.md) to list tools, check a domain and review verification results using counts alone.
 
-Get a key from the [dashboard](https://findemailapi.com/dashboard/). Replace the placeholder in your local client settings and keep the key out of source control. For the free domain health check, omit the headers block.
+If your client supports the hosted OAuth flow, connect without the headers block. Review the credit charges before granting access. You can revoke all connected apps under **Dashboard → Connected apps**. Never paste a key or token into a chat.
+
+For clients that use a static key, get a key from the [dashboard](https://findemailapi.com/dashboard/). Replace the placeholder in your local client settings and keep the key out of source control. For the free domain health check, omit the headers block.
 
 ```json
 {
@@ -37,6 +39,8 @@ curl -X POST https://findemailapi.com/v1/email/verify/bulk \
   -H "Content-Type: application/json" \
   -d '{"format":"json","emails":["alex@example.org","ops@example.org"]}'
 ```
+
+[Calculate the cost of a mixed batch](examples/verification-cost.md) with counts only. See how catch-all and unknown results affect the total.
 
 Try the free web precheck or use trial credits for deep verification at https://findemailapi.com/bulk-email-verifier/
 

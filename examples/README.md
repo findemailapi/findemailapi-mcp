@@ -2,6 +2,12 @@
 
 Try a sample without a key. The examples make read-only requests to [FindEmailAPI](https://findemailapi.com) and send no email. Use synthetic or authorized inputs. Query strings can appear in logs.
 
+## Before you connect a workflow
+
+- [Try the signup filter lab](https://findemailapi.github.io/disposable-email-signups/) to compare exact and suffix matches on fictional domains.
+- [Estimate verification credits offline](verification-cost.md) using counts from a completed batch.
+- [Check the MCP connection](remote-mcp.md) before running a paid lookup.
+
 ## n8n workflows
 
 Download a JSON file, choose **Import from File** in the workflow editor and run **Execute workflow**. Inspect the last node before connecting any downstream actions. Each workflow starts manually and is inactive on import.
